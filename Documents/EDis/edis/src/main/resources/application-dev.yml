@@ -1,0 +1,9 @@
+spring:
+ datasource:
+  url: ${DB_URL:jdbc:postgresql://localhost:5433/user_managment}
+  username: ${POSTGRES_USER:postgres}
+  password: ${POSTGRES_PASSWORD:199497}
+
+
+server:
+  port: ${APP_PORT:8380}

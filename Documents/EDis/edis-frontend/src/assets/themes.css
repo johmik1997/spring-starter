@@ -1,0 +1,160 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Pharmaceutical Color System - Muted */
+  --primary-50: 248 246 255;
+  --primary-100: 237 233 254;
+  --primary-200: 221 214 254;
+  --primary-300: 196 181 253;
+  --primary-400: 167 139 250;
+  --primary-500: 139 92 246;  /* Muted version of #9461fd */
+  --primary-600: 124 58 237;
+  --primary-700: 109 40 217;
+  --primary-800: 91 33 182;
+  --primary-900: 76 29 149;
+
+  /* Medical Green Accent - Muted */
+  --accent-50: 247 254 251;
+  --accent-100: 236 253 245;
+  --accent-200: 209 250 229;
+  --accent-300: 167 243 208;
+  --accent-400: 110 231 183;
+  --accent-500: 52 211 153;  /* Softer green */
+  --accent-600: 16 185 129;
+  --accent-700: 5 150 105;
+  --accent-800: 6 120 86;
+  --accent-900: 6 95 70;
+
+  /* Neutral Grays - Softer */
+  --neutral-0: 255 255 255;
+  --neutral-25: 254 254 255;
+  --neutral-50: 251 252 253;
+  --neutral-100: 247 248 250;
+  --neutral-200: 237 239 242;
+  --neutral-300: 220 223 228;
+  --neutral-400: 165 171 179;
+  --neutral-500: 118 125 134;
+  --neutral-600: 85 92 102;
+  --neutral-700: 65 72 81;
+  --neutral-800: 41 47 56;
+  --neutral-900: 27 32 39;
+
+  /* Status Colors - Muted */
+  --success: 52 211 153;   /* Softer green */
+  --warning: 245 158 11;   /* Softer orange */
+  --error: 239 68 68;      /* Slightly muted red */
+  --info: 99 102 241;      /* Softer blue */
+
+  /* Semantic Colors */
+  --background: var(--neutral-0);
+  --background-secondary: var(--neutral-25);
+  --background-tertiary: var(--neutral-50);
+  --surface: var(--neutral-0);
+  --surface-hover: var(--neutral-50);
+  --border: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-tertiary: var(--neutral-500);
+  --text-inverse: var(--neutral-0);
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --header-height: 72px;
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --border-radius-lg: 16px;
+  
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Theme Variants - Muted */
+.theme-medical {
+  --primary-500: 148 97 253;  /* #9461FD */
+  --primary-600: 126 34 206;  /* Darker purple */
+  --primary-700: 109 40 217;  /* Even darker purple */
+}
+
+/* Change accent colors */
+--accent-500: 148 97 253;     /* #9461FD */
+--success: 148 97 253;        /* #9461FD */
+
+.theme-pharmacy {
+  --primary-500: #a78bfa;
+  --primary-600: #9333ea;
+  --primary-700: #7c3aed;
+  --accent-500: #fbbf24;    /* Softer amber */
+}
+
+.theme-clinical {
+  --primary-500: #a78bfa;
+  --primary-600: #9333ea;
+  --primary-700: #7c3aed;
+  --accent-500: #c084fc;    /* Softer fuchsia */
+}
+
+.theme-research {
+  --primary-500: #a78bfa;
+  --primary-600: #9333ea;
+  --primary-700: #7c3aed;
+  --accent-500: #38bdf8;    /* Softer sky blue */
+}
+
+.theme-dark {
+  --background: var(--neutral-900);
+  --background-secondary: var(--neutral-800);
+  --background-tertiary: var(--neutral-700);
+  --surface: var(--neutral-800);
+  --surface-hover: var(--neutral-700);
+  --border: var(--neutral-700);
+  --border-strong: var(--neutral-600);
+  --text-primary: var(--neutral-0);
+  --text-secondary: var(--neutral-300);
+  --text-tertiary: var(--neutral-400);
+  --text-inverse: var(--neutral-900);
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  @apply text-neutral-900  antialiased;
+}
+
+/* Custom Components */
+.card {
+  @apply order border-border rounded-border-radius shadow-sm;
+}
+
+.btn-primary {
+  @apply bg-primary-500 hover:bg-primary-600 text-white font-medium px-4 py-2 rounded-border-radius-sm transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-medium px-4 py-2 rounded-border-radius-sm transition-colors;
+}
+
+/* Status Badges */
+.status-active {
+  @apply bg-accent-100 text-accent-700 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-inactive {
+  @apply bg-neutral-100 text-neutral-600 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-expired {
+  @apply bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-warning {
+  @apply bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-medium;
+}

@@ -1,0 +1,115 @@
+.text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+table {
+  table-layout: fixed;
+}
+
+td, th {
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+.max-w-full {
+  max-width: 100%;
+}
+
+.dropdown-menu {
+  z-index: 99999 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 10px 25px -3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.bg-white.rounded-lg.shadow,
+.overflow-x-auto,
+table, thead, tbody, tr, td, th {
+  overflow: visible !important;
+}
+
+.dropdown-trigger {
+  position: relative;
+  z-index: 1;
+}
+@import './base.css';
+
+/* Ensure proper full-height layout */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Remove conflicting styles */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 200px);
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.chat-input {
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+/* Remove the conflicting desktop layout */
+@media (min-width: 1024px) {
+  /* Remove the grid layout that was causing issues */
+}
+:root {
+  /* Primary color */
+  --primary: 148, 97, 253; /* #9461FD */
+  
+  /* Secondary color - Softer */
+  --secondary: #818cf8;  /* Softer indigo */
+  
+  /* Other color variables from your config */
+  --toast: 255, 255, 255;
+  --text-clr: 31, 41, 55;
+  --accent: 148, 97, 253; /* #9461FD */
+  --base-clr: 249, 250, 251;
+  --base-clr2: 243, 244, 246;
+  --base-clr3: 229, 231, 235;
+  --base-clr-4: 209, 213, 219;
+  --dark: 17, 24, 39;
+  --error: 239, 68, 68;
+}
+
+/* Ensure horizontal scroll for wide tables */
+.table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+.table-scroll table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+
+
