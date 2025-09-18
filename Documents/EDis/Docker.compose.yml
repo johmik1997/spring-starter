@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build: ./edis-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./edis
+    ports:
+      - "8380:8380"
+    environment:
+      - DB_URL=jdbc:postgresql://pr_db_1:5433/user_managment
+      - EXTERNAL_API_KEY=abcder
+      - POSTGRES_HOST=pr_db_1
+      - BE_PORT=8380
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASS=199497
+      - POSTGRES_DB=user_managment
+      - CORS_ALLOWED_ORIGIN=*
+    depends_on:
+      - pr_db_1
+
+  pr_db_1:
+    image: postgres:16
+    ports:
+      - "5433:5433"
+    environment:
+      - POSTGRES_PASSWORD=199497
+      - POSTGRES_DB=user_managment
+      - POSTGRES_USER=postgres
+    volumes:
+      - pr_db_data:/var/lib/postgresql/data
+    restart: always
+volumes:
+  pr_db_data:
+  
