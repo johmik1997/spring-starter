@@ -16,9 +16,9 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar /app/hc.jar
 
-ENV PORT=8280
+ENV PORT=8380
 
-EXPOSE 8280
+EXPOSE 8380
 
 ENTRYPOINT ["java", "-jar", "hc.jar"]
 
