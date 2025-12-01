@@ -1,4 +1,4 @@
-from rest_framework import viewsets, status,generics
+from rest_framework import viewsets, status,generics,filters
 from rest_framework.decorators import action
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -39,6 +39,9 @@ class UserViewSet(viewsets.ModelViewSet):
     serializer_class = UserSerializer
     permission_classes = [RoleBasedPermission]
     required_permission = "manage_users"
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ['first_name', 'last_name', 'email', 'role__name']
+    ordering_fields = ['id', 'first_name', 'last_name', 'email']
 
     @action(detail=True, methods=['post'], url_path='change-password')
     def change_password(self, request, pk=None):

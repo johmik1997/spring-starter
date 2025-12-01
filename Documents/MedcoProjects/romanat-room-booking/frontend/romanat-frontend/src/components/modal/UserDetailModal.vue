@@ -8,17 +8,17 @@
             <img 
               :src="user.avatar || '/api/placeholder/80/80'" 
               class="w-16 h-16 rounded-full object-cover border-2 border-gray-300"
-              :alt="user.name"
+              :alt="user.first_name"
             >
             <div>
               <h2 class="text-2xl font-bold text-gray-900">{{ user.name }}</h2>
               <p class="text-gray-600">{{ user.email }}</p>
               <div class="flex items-center gap-2 mt-1">
                 <span :class="statusBadgeClasses" class="text-xs">
-                  {{ user.status === 'active' ? 'Active' : 'Inactive' }}
+                  {{ user.status === 'Active' ? 'Active' : 'Inactive' }}
                 </span>
                 <span :class="roleBadgeClasses" class="text-xs">
-                  {{ formatRole(user.role) }}
+                  {{ formatRole(user.role.name) }}
                 </span>
               </div>
             </div>
@@ -55,7 +55,7 @@
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label class="text-sm font-medium text-gray-500">Full Name</label>
-                  <p class="text-gray-900 font-medium mt-1">{{ user.name }}</p>
+                  <p class="text-gray-900 font-medium mt-1">{{ user.first_name + " "+user.last_name }}</p>
                 </div>
                 <div>
                   <label class="text-sm font-medium text-gray-500">Email Address</label>
@@ -87,7 +87,7 @@
                     {{ roleIcon }}
                   </span>
                   <div>
-                    <p class="font-semibold text-gray-900">{{ formatRole(user.role) }}</p>
+                    <p class="font-semibold text-gray-900">{{ formatRole(user.role.name) }}</p>
                     <p class="text-sm text-gray-600">{{ roleDescription }}</p>
                   </div>
                 </div>
@@ -154,7 +154,7 @@
                 <div class="flex justify-between items-center">
                   <span class="text-sm text-gray-600">Status</span>
                   <span :class="statusBadgeClasses" class="text-xs">
-                    {{ user.status === 'active' ? 'Active' : 'Inactive' }}
+                    {{ user.status === 'Active' ? 'Active' : 'Inactive' }}
                   </span>
                 </div>
                 <div class="flex justify-between items-center">
@@ -198,16 +198,16 @@
                 >
                   <span 
                     class="material-symbols-outlined"
-                    :class="user.status === 'active' ? 'text-orange-600' : 'text-green-600'"
+                    :class="user.status === 'Active' ? 'text-orange-600' : 'text-green-600'"
                   >
-                    {{ user.status === 'active' ? 'lock' : 'lock_open' }}
+                    {{ user.status === 'Active' ? 'lock' : 'lock_open' }}
                   </span>
                   <div>
                     <p class="font-medium text-gray-900">
-                      {{ user.status === 'active' ? 'Deactivate User' : 'Activate User' }}
+                      {{ user.status === 'Active' ? 'Deactivate User' : 'Activate User' }}
                     </p>
                     <p class="text-sm text-gray-500">
-                      {{ user.status === 'active' ? 'Temporarily disable account' : 'Reactivate user account' }}
+                      {{ user.status === 'Active' ? 'Temporarily disable account' : 'Reactivate user account' }}
                     </p>
                   </div>
                 </button>
@@ -381,7 +381,7 @@ export default {
   },
   computed: {
     statusBadgeClasses() {
-      return this.user.status === 'active' 
+      return this.user.status === 'Active' 
         ? 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800'
         : 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800'
     },

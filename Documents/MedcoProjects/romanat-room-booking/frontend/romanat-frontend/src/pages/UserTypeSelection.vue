@@ -4,7 +4,7 @@
       <!-- Header -->
       <div class="text-center mb-12">
         <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-          Welcome to <span class="text-blue-600">Hotel Haven</span>
+          Welcome to <span class="text-blue-600">Romanat Restaurant </span>
         </h1>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
           Please select your role to continue to your personalized experience

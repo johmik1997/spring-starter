@@ -22,7 +22,7 @@
               <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
                 <span class="material-icons-outlined text-2xl">hotel</span>
               </div>
-              <span class="text-2xl font-bold">Hotel Haven</span>
+              <span class="text-2xl font-bold">Romanat Restaurant</span>
             </div>
             
             <h1 class="text-4xl font-bold mb-6">

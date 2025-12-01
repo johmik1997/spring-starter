@@ -28,7 +28,7 @@
           <div class="md:col-span-2">
             <h3 class="text-lg font-semibold text-gray-900 mb-4">Personal Information</h3>
           </div>
-
+<!-- 
           <div class="md:col-span-2">
             <label class="block text-sm font-medium text-gray-700 mb-2">
               Avatar
@@ -57,16 +57,41 @@
                 <p class="text-xs text-gray-500 mt-1">JPG, PNG or GIF, max 2MB</p>
               </div>
             </div>
+          </div> -->
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              First Name <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              v-model="form.first_name"
+              placeholder="Enter first name"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
+              required
+            >
           </div>
 
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-2">
-              Full Name <span class="text-red-500">*</span>
+              Last Name <span class="text-red-500">*</span>
             </label>
             <input
               type="text"
-              v-model="form.name"
-              placeholder="Enter full name"
+              v-model="form.last_name"
+              placeholder="Enter last name"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
+              required
+            >
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Username <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              v-model="form.username"
+              placeholder="Enter username"
               class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
               required
             >
@@ -96,28 +121,46 @@
               class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
             >
           </div>
-
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-2">
-              Department
+              Address
+            </label>
+            <input
+              type="text"
+              v-model="form.address"
+              placeholder="Enter phone number"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
+            >
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Date of Birth
+            </label>
+            <input
+              type="date"
+              v-model="form.date_of_birth"
+              placeholder="Enter phone number"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
+            >
+          </div>
+
+          <!-- <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Role
             </label>
             <select
               v-model="form.department"
               class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
             >
-              <option value="">Select Department</option>
-              <option value="Management">Management</option>
-              <option value="Front Desk">Front Desk</option>
-              <option value="Housekeeping">Housekeeping</option>
-              <option value="Maintenance">Maintenance</option>
-              <option value="Kitchen">Kitchen</option>
-              <option value="Sales">Sales</option>
+              <option value="">Select Role</option>
+              <option value="Management">Manager</option>
+              <option value="Front Desk">Receptionist</option>
             </select>
-          </div>
+          </div> -->
 
           <!-- Role and Permissions -->
           <div class="md:col-span-2 border-t border-gray-200 pt-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Role & Permissions</h3>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Role</h3>
           </div>
 
           <div class="md:col-span-2">
@@ -128,16 +171,16 @@
               <div
                 v-for="role in roleOptions"
                 :key="role.value"
-                @click="form.role = role.value"
+                @click="form.role_id = role.value"
                 class="border-2 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:shadow-md"
-                :class="form.role === role.value 
+                :class="form.role_id === role.value 
                   ? 'border-[#0f766e] bg-[#0f766e]/5' 
                   : 'border-gray-200 hover:border-gray-300'"
               >
                 <div class="flex items-center gap-3">
                   <div class="flex items-center justify-center w-8 h-8 rounded-full border-2"
-                       :class="form.role === role.value ? 'border-[#0f766e] bg-[#0f766e]' : 'border-gray-300'">
-                    <span v-if="form.role === role.value" class="material-symbols-outlined text-white text-sm">
+                       :class="form.role_id === role.value ? 'border-[#0f766e] bg-[#0f766e]' : 'border-gray-300'">
+                    <span v-if="form.role_id === role.value" class="material-symbols-outlined text-white text-sm">
                       check
                     </span>
                   </div>
@@ -151,7 +194,7 @@
           </div>
 
           <!-- Permissions -->
-          <div class="md:col-span-2">
+          <!-- <div class="md:col-span-2">
             <label class="block text-sm font-medium text-gray-700 mb-3">
               Permissions
             </label>
@@ -169,16 +212,17 @@
                 </label>
               </div>
             </div>
-          </div>
+          </div> -->
 
           <!-- Account Settings -->
           <div class="md:col-span-2 border-t border-gray-200 pt-6">
             <h3 class="text-lg font-semibold text-gray-900 mb-4">Account Settings</h3>
           </div>
 
-          <div v-if="mode === 'create'" class="md:col-span-2">
+          <div v-if="mode === 'create'" class="md:col-span-2 gap-6">
+        <div>
             <label class="block text-sm font-medium text-gray-700 mb-2">
-              Temporary Password <span class="text-red-500">*</span>
+             Password <span class="text-red-500">*</span>
             </label>
             <input
               type="password"
@@ -187,7 +231,21 @@
               class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
               :required="mode === 'create'"
             >
+            </div>
+            <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+            Confirm Password <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="password"
+              v-model="form.password"
+              placeholder="Enter temporary password"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0f766e]/50 focus:border-transparent transition-colors duration-300"
+              :required="mode === 'create'"
+            >
+            </div>
             <p class="text-xs text-gray-500 mt-1">User will be required to change password on first login</p>
+            
           </div>
 
           <div class="md:col-span-2">
@@ -239,6 +297,8 @@
 </template>
 
 <script>
+import { fetchRoles } from '../../api/auth/userApi';
+
 export default {
   name: 'UserModal',
   props: {
@@ -250,125 +310,116 @@ export default {
       validator: (value) => ['create', 'edit'].includes(value)
     }
   },
+
   data() {
     return {
       form: {
-        name: '',
+        first_name: '',
+        last_name:'',
+        username:'',
         email: '',
         phone: '',
-        department: '',
-        role: 'receptionist',
-        permissions: [],
-        status: 'active',
+        address: '',
+        date_of_birth:'',
+        role_id: '',
         password: '',
-        avatar: ''
       },
-      roleOptions: [
-        {
-          value: 'admin',
-          label: 'Administrator',
-          description: 'Full system access'
-        },
-        {
-          value: 'manager',
-          label: 'Manager',
-          description: 'Department management'
-        },
-        {
-          value: 'receptionist',
-          label: 'Receptionist',
-          description: 'Front desk operations'
-        },
-        {
-          value: 'housekeeping',
-          label: 'Housekeeping',
-          description: 'Room maintenance'
-        }
-      ],
-      permissionOptions: [
-        { value: 'users:read', label: 'View Users' },
-        { value: 'users:write', label: 'Manage Users' },
-        { value: 'reservations:read', label: 'View Reservations' },
-        { value: 'reservations:write', label: 'Manage Reservations' },
-        { value: 'rooms:read', label: 'View Rooms' },
-        { value: 'rooms:write', label: 'Manage Rooms' },
-        { value: 'reports:read', label: 'View Reports' },
-        { value: 'reports:write', label: 'Generate Reports' }
-      ]
-    }
+      roleOptions: []  // <-- REQUIRED
+    };
   },
+
   watch: {
     user: {
       immediate: true,
       handler(val) {
         if (val && this.mode === 'edit') {
-          this.form = { ...this.form, ...val }
+          this.form = { ...this.form, ...val };
         } else {
-          this.resetForm()
+          this.resetForm();
         }
       }
     },
-    isOpen: {
-      handler(val) {
-        if (val && this.mode === 'create') {
-          this.resetForm()
-        }
+
+    isOpen(val) {
+      if (val) {
+        this.getRoles();
+      if (val && this.mode === 'create') {
+        this.resetForm();
       }
-    }
+    }}
   },
+
+  mounted() {
+    this.getRoles();     // <-- CALL API when modal loads
+  },
+
   methods: {
+
+    async getRoles() {
+      try {
+        const response = await fetchRoles(); 
+console.log(response);
+        const data = response.data;
+console.log(data);
+
+        this.roleOptions = data.map(role => ({
+          value: role.id,
+          label: role.name,
+          description: role.description || 'System role'
+        }));
+
+      } catch (error) {
+        console.error("Failed to fetch roles:", error);
+        alert("Unable to load roles. Please check the backend.");
+      }
+    },
+
     resetForm() {
       this.form = {
-        name: '',
+        firstName: '',
+        lastName:'',
+        username:'',
         email: '',
         phone: '',
-        department: '',
-        role: 'receptionist',
-        permissions: [],
-        status: 'active',
+        address: '',
+        birthDate:'',
+        role: '',
+        // status: 'active',
         password: '',
-        avatar: ''
-      }
+      };
     },
+
     submitForm() {
-      if (!this.validateForm()) {
-        return
-      }
+      if (!this.validateForm()) return;
 
-      const userData = { ...this.form }
+      const userData = { ...this.form };
+
       if (this.mode === 'edit') {
-        userData.id = this.user.id
+        userData.id = this.user.id;
       }
 
-      this.$emit('save', userData)
-      this.$emit('close')
+      this.$emit('save', userData);
+      this.$emit('close');
     },
+
     validateForm() {
-      if (!this.form.name.trim()) {
-        alert('Please enter a full name')
-        return false
+      if (!this.form.first_name.trim() || !this.form.last_name.trim() || !this.form.username.trim()) {
+        alert('Please enter full name and username');
+        return false;
       }
+
       if (!this.form.email.trim()) {
-        alert('Please enter an email address')
-        return false
+        alert('Please enter an email');
+        return false;
       }
+
       if (this.mode === 'create' && !this.form.password) {
-        alert('Please enter a temporary password')
-        return false
+        alert('Please enter a password');
+        return false;
       }
-      return true
+
+      return true;
     },
-    handleAvatarUpload(event) {
-      const file = event.target.files[0]
-      if (file) {
-        // Handle file upload - in real app, upload to server and get URL
-        const reader = new FileReader()
-        reader.onload = (e) => {
-          this.form.avatar = e.target.result
-        }
-        reader.readAsDataURL(file)
-      }
-    }
   }
-}
+};
 </script>

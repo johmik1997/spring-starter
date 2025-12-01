@@ -162,7 +162,8 @@ console.log(form.value.username, form.value.password);
       roleName:data.role.name,
 
     })
-
+    form.value.username=''
+    form.value.password=''
     router.push('/')
   } catch (err) {
     error.value = err.detail || 'Invalid username or password.'

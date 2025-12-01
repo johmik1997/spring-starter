@@ -6,7 +6,8 @@ from django.utils import timezone
 from accounts.permissions import RoleBasedPermission
 from reservations.models import Reservation
 from reservations.serializers import ReservationSerializer
-
+from django.db import transaction
+# reservations/views.py (continued)
 class ReservationViewSet(viewsets.ModelViewSet):
     """
     Manage reservations.
@@ -37,10 +38,8 @@ class ReservationViewSet(viewsets.ModelViewSet):
             created_by=self.request.user
         )
 
-
     def perform_update(self, serializer):
         serializer.save(updated_by=self.request.user)
-
 
     @action(detail=True, methods=['post'], url_path='cancel')
     def cancel_reservation(self, request, pk=None):
@@ -54,10 +53,80 @@ class ReservationViewSet(viewsets.ModelViewSet):
         if reservation.status == 'Cancelled':
             return Response({"detail": "Reservation is already cancelled"}, status=status.HTTP_400_BAD_REQUEST)
 
-        reservation.status = 'Cancelled'
-        reservation.cancelled_at = timezone.now()
-        reservation.save()
-        return Response({"status": "Reservation cancelled"}, status=status.HTTP_200_OK)
+        with transaction.atomic():
+            old_status = reservation.status
+            reservation.status = 'cancelled'
+            reservation.cancelled_at = timezone.now()
+            reservation.save()
+            
+            # If cancelling a checked-in reservation, free the room
+            if old_status == 'checked_in' and reservation.room.status == 'occupied':
+                reservation.room.status = 'available'
+                reservation.room.save(update_fields=['status'])
+        
+        return Response({
+            "status": "Reservation cancelled",
+            "room_status": reservation.room.status
+        }, status=status.HTTP_200_OK)
+
+    @action(detail=True, methods=['post'], url_path='check-in')
+    def check_in(self, request, pk=None):
+        reservation = self.get_object()
+        user = request.user
+        
+        # Check permissions
+        if not (user.is_superuser or (user.role and user.role.name in ['Admin', 'Manager', 'Receptionist'])):
+            return Response({"detail": "Permission denied"}, status=status.HTTP_403_FORBIDDEN)
+
+        if reservation.status == 'checked_in':
+            return Response({"detail": "Reservation is already checked in"}, status=status.HTTP_400_BAD_REQUEST)
+
+        if reservation.status != 'confirmed':
+            return Response({"detail": "Only confirmed reservations can be checked in"}, status=status.HTTP_400_BAD_REQUEST)
+
+        with transaction.atomic():
+            reservation.status = 'checked_in'
+            reservation.checked_in_at = timezone.now()
+            reservation.save()
+            
+            # Update room status to occupied
+            reservation.room.status = 'occupied'
+            reservation.room.save(update_fields=['status'])
+        
+        return Response({
+            "status": "Guest checked in successfully",
+            "room_status": reservation.room.status
+        }, status=status.HTTP_200_OK)
+
+    @action(detail=True, methods=['post'], url_path='check-out')
+    def check_out(self, request, pk=None):
+        reservation = self.get_object()
+        user = request.user
+        
+        # Check permissions
+        if not (user.is_superuser or (user.role and user.role.name in ['Admin', 'Manager', 'Receptionist'])):
+            return Response({"detail": "Permission denied"}, status=status.HTTP_403_FORBIDDEN)
+
+        if reservation.status == 'checked_out':
+            return Response({"detail": "Reservation is already checked out"}, status=status.HTTP_400_BAD_REQUEST)
+
+        if reservation.status != 'checked_in':
+            return Response({"detail": "Only checked-in reservations can be checked out"}, status=status.HTTP_400_BAD_REQUEST)
+
+        with transaction.atomic():
+            reservation.status = 'checked_out'
+            reservation.checked_out_at = timezone.now()
+            reservation.save()
+            
+            # Update room status to available
+            if reservation.room.status == 'occupied':
+                reservation.room.status = 'available'
+                reservation.room.save(update_fields=['status'])
+        
+        return Response({
+            "status": "Guest checked out successfully",
+            "room_status": reservation.room.status
+        }, status=status.HTTP_200_OK)
 
     @action(detail=True, methods=['post'], url_path='confirm')
     def confirm_reservation(self, request, pk=None):
@@ -73,7 +142,6 @@ class ReservationViewSet(viewsets.ModelViewSet):
         reservation.confirmed_at = timezone.now()
         reservation.save()
         return Response({"status": "Reservation confirmed"}, status=status.HTTP_200_OK)
-
 
 class ReservationStatusUpdateView(APIView):
     def patch(self, request, pk):
@@ -98,11 +166,45 @@ class ReservationStatusUpdateView(APIView):
         if new_status not in allowed_status:
             return Response({"error": "Invalid status"}, status=400)
 
-        reservation.status = new_status
-        reservation.save(update_fields=["status"])
+        # Get old status for room update logic
+        old_status = reservation.status
+        
+        # Use transaction to ensure both updates succeed or fail together
+        with transaction.atomic():
+            # Update reservation status
+            reservation.status = new_status
+            
+            # Set timestamps for certain status changes
+            if new_status == 'checked_in':
+                reservation.checked_in_at = timezone.now()
+            elif new_status == 'checked_out':
+                reservation.checked_out_at = timezone.now()
+            elif new_status == 'cancelled':
+                reservation.cancelled_at = timezone.now()
+            
+            reservation.save()
+            
+            # Update room status based on reservation status
+            room = reservation.room
+            
+            if new_status == 'checked_in':
+                room.status = 'occupied'
+                room.save(update_fields=['status'])
+            
+            elif new_status == 'checked_out':
+                if room.status == 'occupied':
+                    room.status = 'available'
+                    room.save(update_fields=['status'])
+            
+            elif new_status == 'cancelled':
+                # If cancelling a checked-in reservation, free the room
+                if old_status == 'checked_in' and room.status == 'occupied':
+                    room.status = 'available'
+                    room.save(update_fields=['status'])
 
         return Response({
             "message": "Reservation status updated successfully",
             "reservation_id": reservation.id,
-            "status": new_status
+            "status": new_status,
+            "room_status": reservation.room.status
         }, status=200)
