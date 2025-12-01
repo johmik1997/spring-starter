@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4 text-black">
     <!-- Background Decorations -->
     <div class="absolute top-0 left-0 w-72 h-72 bg-blue-200 rounded-full -translate-x-1/2 -translate-y-1/2 opacity-50"></div>
     <div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-200 rounded-full translate-x-1/2 translate-y-1/2 opacity-50"></div>
@@ -7,7 +7,7 @@
     <!-- Main Content -->
     <div class="relative w-full max-w-6xl flex bg-white rounded-3xl shadow-2xl overflow-hidden">
       <!-- Left Side - Brand/Info -->
-      <div class="hidden lg:flex lg:flex-1 bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-12 relative overflow-hidden">
+      <div class="hidden lg:flex lg:flex-1 bg-gradient-to-br from-[#0f766e]/30 to-[#0f766e]/90 text-white p-12 relative overflow-hidden">
         <!-- Background Pattern -->
         <div class="absolute inset-0 opacity-10">
           <div class="absolute top-10 left-10 w-20 h-20 border-2 border-white rounded-full"></div>
@@ -28,7 +28,7 @@
             <h1 class="text-4xl font-bold mb-6">
               Welcome to<br>Your Perfect Stay
             </h1>
-            <p class="text-blue-100 text-lg leading-relaxed">
+            <p class="text-black text-lg leading-relaxed">
               Experience luxury and comfort like never before. Join thousands of satisfied guests who trust us for their perfect getaway.
             </p>
           </div>
@@ -45,14 +45,14 @@
 
           <!-- Testimonial -->
           <div class="bg-white bg-opacity-10 rounded-2xl p-6 backdrop-blur-sm">
-            <p class="text-blue-100 italic mb-4">
+            <p class="text-black italic mb-4">
               "The best hotel experience I've ever had. The staff went above and beyond to make our stay memorable."
             </p>
             <div class="flex items-center space-x-3">
               <div class="w-10 h-10 bg-white bg-opacity-20 rounded-full"></div>
               <div>
                 <p class="font-semibold">Sarah Johnson</p>
-                <p class="text-blue-200 text-sm">Regular Guest</p>
+                <p class="text-black text-sm">Regular Guest</p>
               </div>
             </div>
           </div>

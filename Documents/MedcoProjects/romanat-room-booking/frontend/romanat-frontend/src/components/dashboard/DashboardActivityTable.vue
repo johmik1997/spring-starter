@@ -110,7 +110,58 @@ const tableHeaders = ref([
   { key: 'actions', label: '' }
 ])
 
-const activities = ref([])
+const activities = ref([
+  {
+    id: 1,
+    bookingId: 'BK001234',
+    guestName: 'John Smith',
+    roomType: 'Deluxe Suite',
+    checkIn: '15 Nov',
+    checkOut: '18 Nov',
+    status: 'Confirmed',
+    amount: '$845.00'
+  },
+  {
+    id: 2,
+    bookingId: 'BK001235',
+    guestName: 'Sarah Johnson',
+    roomType: 'Executive Room',
+    checkIn: '16 Nov',
+    checkOut: '19 Nov',
+    status: 'Pending',
+    amount: '$625.50'
+  },
+  {
+    id: 3,
+    bookingId: 'BK001236',
+    guestName: 'Michael Brown',
+    roomType: 'Presidential Suite',
+    checkIn: '17 Nov',
+    checkOut: '20 Nov',
+    status: 'Confirmed',
+    amount: '$1,250.00'
+  },
+  {
+    id: 4,
+    bookingId: 'BK001237',
+    guestName: 'Emily Davis',
+    roomType: 'Standard Room',
+    checkIn: '18 Nov',
+    checkOut: '21 Nov',
+    status: 'Cancelled',
+    amount: '$450.00'
+  },
+  {
+    id: 5,
+    bookingId: 'BK001238',
+    guestName: 'Robert Wilson',
+    roomType: 'Family Suite',
+    checkIn: '19 Nov',
+    checkOut: '22 Nov',
+    status: 'Confirmed',
+    amount: '$920.00'
+  }
+])
 
 const statusClasses = {
   'Confirmed': 'bg-green-100 text-green-800',
